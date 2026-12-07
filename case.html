@@ -23,9 +23,23 @@
     <a class="back-link" href="index.html#furniture">返回家具产品图</a>
     <div class="case-header">
       <h1 id="case-title">家具产品图</h1>
-      <p class="model" id="case-model" hidden>GPT-image2.5 生成</p>
+      <div class="case-meta">
+        <p class="model" id="case-model" hidden>GPT-image2.5 生成</p>
+        <p class="model" id="case-channel" hidden></p>
+      </div>
     </div>
     <p id="case-intro" class="case-intro"></p>
+    <div class="case-options" id="case-options" hidden>
+      <div class="case-filter">
+        <p>销售渠道</p>
+        <nav class="case-choices" id="channel-choices" aria-label="销售渠道"></nav>
+      </div>
+      <div class="case-filter">
+        <p>颜色</p>
+        <nav class="case-choices" id="finish-choices" aria-label="颜色"></nav>
+      </div>
+      <p class="case-sku" id="case-sku"></p>
+    </div>
     <noscript><p>请启用 JavaScript 查看此案例的图片。</p></noscript>
     <div class="case-grid" id="case-grid"></div>
     <div class="next-project" id="next-project" hidden>
