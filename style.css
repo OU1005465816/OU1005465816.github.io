@@ -80,7 +80,8 @@ button { font: inherit; }
 .case-intro { margin-top: 14px; color: var(--muted); }
 .case-intro:empty { display: none; }
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(19px, 3vw, 36px); margin-top: 31px; }
-.case-item.wide { grid-column: 1 / -1; }
+.case-item.wide, .case-item.centered { grid-column: 1 / -1; }
+.case-item.centered { width: min(100%, 680px); justify-self: center; }
 .case-item a { display: block; position: relative; background: var(--section-paper); }
 .case-item a:hover .enlarge { background: #272c21; }
 .case-item img { width: 100%; }

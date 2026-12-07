@@ -1,11 +1,12 @@
 const projects = {
   dresser: {
     title: '七斗柜',
-    intro: '从白底侧面看清柜体，再看客厅、卧室和过道里的摆放效果。',
+    intro: '先比较单装与双装的白底图，再看客厅、卧室和过道里的摆放效果。',
     otherProject: 'nightstand',
     images: [
-      { file: 'dresser-product', label: '白底产品图', alt: '七斗柜的白底侧面图，柜面摆有台灯和装饰物' },
-      { file: 'dresser-living', label: '客厅 · 侧面', alt: '七斗柜摆在客厅墙边，旁边是沙发与落地窗' },
+      { file: 'dresser-product', label: '白底图 · 单装侧面', alt: '一件七斗柜的白底侧面图，柜面摆有台灯和装饰物' },
+      { file: 'dresser-product-double', label: '白底图 · 双装侧面', alt: '两件七斗柜并排摆放的白底侧面图，柜面摆有台灯、相框和花瓶' },
+      { file: 'dresser-living', label: '客厅 · 侧面', alt: '七斗柜摆在客厅墙边，旁边是沙发与落地窗', layout: 'centered' },
       { file: 'dresser-bedroom-front', label: '卧室床尾 · 正面', alt: '从正面拍摄摆在卧室床尾的七斗柜' },
       { file: 'dresser-bedroom-side', label: '卧室床尾 · 侧面', alt: '从侧面拍摄摆在卧室床尾的七斗柜' },
       { file: 'dresser-hall', label: '过道 · 正面', alt: '七斗柜摆在阳光照入的过道中' },
@@ -16,9 +17,10 @@ const projects = {
     intro: '从柜体近景到卧室全景，查看床头柜在卧室与客厅里的搭配。',
     otherProject: 'dresser',
     images: [
+      { file: 'nightstand-cover', label: '卧室与客厅 · 场景拼图', alt: '浅色床头柜的卧室和客厅拼图，分别展示摆在床两侧和沙发两侧的效果', layout: 'centered' },
       { file: 'nightstand-close', label: '柜体近景', alt: '两只浅色床头柜并排摆放，柜面有台灯和花瓶' },
       { file: 'nightstand-bedroom-front', label: '卧室 · 正面', alt: '两只床头柜分别摆在床的两侧' },
-      { file: 'nightstand-panorama', label: '卧室 · 全景', alt: '横版卧室全景，呈现床与柜体的空间搭配', width: 2928, height: 1687 },
+      { file: 'nightstand-panorama', label: '卧室 · 全景', alt: '横版卧室全景，呈现床与柜体的空间搭配', width: 2928, height: 1687, layout: 'wide' },
       { file: 'nightstand-bedroom-side', label: '卧室 · 侧面', alt: '从斜侧方看床与两侧的床头柜' },
       { file: 'nightstand-living', label: '客厅 · 搭配', alt: '两只柜子摆在客厅沙发两侧' },
     ],
@@ -73,9 +75,10 @@ function renderProject({ title, intro: description, otherProject, images }) {
   otherLink.textContent = `查看${projects[otherProject].title}案例`;
   document.getElementById('next-project').hidden = false;
 
-  images.forEach(({ file, label, alt, width = 960, height = 960 }, index) => {
+  images.forEach(({ file, label, alt, width = 960, height = 960, layout }, index) => {
     const figure = document.createElement('figure');
-    figure.className = width > height ? 'case-item wide' : 'case-item';
+    figure.className = 'case-item';
+    if (layout) figure.classList.add(layout);
 
     const link = document.createElement('a');
     link.href = `assets/furniture/${file}-detail.webp`;
