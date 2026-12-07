@@ -152,12 +152,13 @@ function renderCaseOptions(projectId, groups, channel, finish) {
 function renderProject(projectId, params) {
   const { title, model, intro: description, otherProject, groups, sku } = projects[projectId];
   let { channel, images } = projects[projectId];
+  let finish;
 
   if (groups) {
     const requestedChannel = params.get('channel');
     const requestedFinish = params.get('finish');
     channel = Object.hasOwn(groups, requestedChannel) ? requestedChannel : 'walmart';
-    const finish = Object.hasOwn(groups[channel], requestedFinish) ? requestedFinish : 'light';
+    finish = Object.hasOwn(groups[channel], requestedFinish) ? requestedFinish : 'light';
     images = groups[channel][finish];
     renderCaseOptions(projectId, groups, channel, finish);
   } else {
@@ -166,6 +167,7 @@ function renderProject(projectId, params) {
     channelInfo.hidden = false;
   }
 
+  const galleryDirectory = ['assets/furniture', projectId, channel, finish].filter(Boolean).join('/');
   const grid = document.getElementById('case-grid');
   const dialog = document.getElementById('lightbox');
   const image = document.getElementById('lightbox-image');
@@ -193,11 +195,11 @@ function renderProject(projectId, params) {
     if (layout) figure.classList.add(layout);
 
     const link = document.createElement('a');
-    link.href = `assets/furniture/${file}-detail.webp`;
+    link.href = `${galleryDirectory}/${file}-detail.webp`;
     link.setAttribute('aria-label', `放大查看${label}`);
 
     const thumb = document.createElement('img');
-    thumb.src = `assets/furniture/${file}.webp`;
+    thumb.src = `${galleryDirectory}/${file}.webp`;
     thumb.alt = alt;
     thumb.width = width;
     thumb.height = height;
@@ -247,7 +249,7 @@ function renderProject(projectId, params) {
     const { file, label, alt } = images[currentIndex];
     const request = ++imageRequest;
 
-    image.src = `assets/furniture/${file}.webp`;
+    image.src = `${galleryDirectory}/${file}.webp`;
     image.alt = alt;
     image.setAttribute('aria-busy', 'true');
     caption.textContent = `${channelLabels[channel]} · ${label}`;
@@ -255,7 +257,7 @@ function renderProject(projectId, params) {
     error.hidden = true;
 
     const highResolution = new Image();
-    highResolution.src = `assets/furniture/${file}-detail.webp`;
+    highResolution.src = `${galleryDirectory}/${file}-detail.webp`;
     highResolution.decode().then(() => {
       if (request !== imageRequest) return;
       image.src = highResolution.src;
