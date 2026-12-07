@@ -17,7 +17,6 @@ const projects = {
     intro: '从柜体近景到卧室全景，查看床头柜在卧室与客厅里的搭配。',
     otherProject: 'dresser',
     images: [
-      { file: 'nightstand-cover', label: '卧室与客厅 · 场景拼图', alt: '浅色床头柜的卧室和客厅拼图，分别展示摆在床两侧和沙发两侧的效果', layout: 'centered' },
       { file: 'nightstand-close', label: '柜体近景', alt: '两只浅色床头柜并排摆放，柜面有台灯和花瓶' },
       { file: 'nightstand-bedroom-front', label: '卧室 · 正面', alt: '两只床头柜分别摆在床的两侧' },
       { file: 'nightstand-panorama', label: '卧室 · 全景', alt: '横版卧室全景，呈现床与柜体的空间搭配', width: 2928, height: 1687, layout: 'wide' },
