@@ -7,6 +7,7 @@ const nightstandFinishes = {
 const projects = {
   dresser: {
     title: '七斗柜',
+    model: 'GPT-image2.5',
     intro: '先比较单装与双装的白底图，再看客厅、过道和卧室里的摆放效果。',
     channel: 'walmart',
     otherProject: 'nightstand',
@@ -21,6 +22,7 @@ const projects = {
   },
   nightstand: {
     title: '床头柜',
+    model: 'GPT-image2.5',
     intro: '按销售渠道和颜色查看床头柜的产品图、家居场景与卖点横图。',
     otherProject: 'dresser',
     groups: {
@@ -76,6 +78,7 @@ const projects = {
   },
   'six-drawer-dresser': {
     title: '六斗柜',
+    model: 'GPT-image2.0',
     intro: '卧室单装展示柜体和抽屉分布，客厅双装展示并排摆放。',
     channel: 'walmart',
     sku: 'DR137A1B04Y2365',
@@ -147,7 +150,7 @@ function renderCaseOptions(projectId, groups, channel, finish) {
 }
 
 function renderProject(projectId, params) {
-  const { title, intro: description, otherProject, groups, sku } = projects[projectId];
+  const { title, model, intro: description, otherProject, groups, sku } = projects[projectId];
   let { channel, images } = projects[projectId];
 
   if (groups) {
@@ -174,7 +177,9 @@ function renderProject(projectId, params) {
 
   document.title = `${title} · AI 电商视觉作品集`;
   document.getElementById('case-title').textContent = title;
-  document.getElementById('case-model').hidden = false;
+  const modelLabel = document.getElementById('case-model');
+  modelLabel.textContent = `${model} 生成`;
+  modelLabel.hidden = false;
   caseIntro.textContent = description;
 
   const otherLink = document.getElementById('other-project');

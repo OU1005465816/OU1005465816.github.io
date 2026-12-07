@@ -61,7 +61,7 @@ button { font: inherit; }
 .project-caption { border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0 17px; }
 .project-caption h3 { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.3; }
 .project-caption p { margin-top: 5px; color: var(--muted); font-size: .9375rem; }
-.project-caption .project-channels { color: var(--accent); font-size: .875rem; font-weight: 650; }
+.project-caption .project-meta { color: var(--accent); font-size: .875rem; font-weight: 650; }
 .project-action { color: var(--accent); border-bottom: 1px solid currentColor; font-size: .875rem; white-space: nowrap; }
 
 .seasonal { background: var(--section-paper); border-block: 1px solid var(--line); }
