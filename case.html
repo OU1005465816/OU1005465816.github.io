@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>家具产品图 · AI 电商视觉作品集</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>视觉作品集</a>
+      <nav aria-label="作品分类">
+        <a href="index.html#furniture">家具产品图</a>
+        <a href="index.html#a-plus">A+ 场景图</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell case-page" id="case">
+    <a class="back-link" href="index.html#furniture">返回家具产品图</a>
+    <div class="case-header">
+      <h1 id="case-title">家具产品图</h1>
+      <p class="model" id="case-model" hidden>GPT-image2.5 生成</p>
+    </div>
+    <p id="case-intro" class="case-intro"></p>
+    <noscript><p>请启用 JavaScript 查看此案例的图片。</p></noscript>
+    <div class="case-grid" id="case-grid"></div>
+    <div class="next-project" id="next-project" hidden>
+      <a href="index.html#furniture">返回家具产品图</a>
+      <a class="primary-link" id="other-project" href="index.html#furniture"></a>
+    </div>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-top">
+      <p id="lightbox-caption" aria-live="polite"></p>
+      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-image" alt="">
+      <p id="lightbox-error" hidden>这张大图加载失败。</p>
+    </div>
+    <div class="lightbox-controls">
+      <button type="button" id="previous-image">上一张</button>
+      <span id="lightbox-position"></span>
+      <button type="button" id="next-image">下一张</button>
+    </div>
+  </dialog>
+</body>
+</html>

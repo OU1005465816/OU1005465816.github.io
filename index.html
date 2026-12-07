@@ -1,519 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>欧士博 · 图像算法工程师</title>
-  <meta name="description" content="欧士博，图像算法工程师。6 年图像算法经验，近 3 年做跨境电商 AI 图像生成。">
-  <style>
-    :root {
-      --paper: #f3f0e8;
-      --ink: #1a1814;
-      --muted: #6f6860;
-      --line: #ddd6c8;
-      --link: #8f3d24;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    .gallery {
-      width: min(52rem, calc(100% - 2rem));
-      margin: 1.25rem auto 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem 0.9rem;
-    }
-
-    .shot {
-      display: block;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      font: inherit;
-      text-align: left;
-      color: var(--link);
-      cursor: pointer;
-    }
-
-    .shot[hidden] { display: none; }
-
-    .shot img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #fff;
-    }
-
-    .shot span {
-      display: block;
-      padding-top: 0.35rem;
-      font-size: 0.92rem;
-    }
-
-    .shot:hover span,
-    .shot:focus-visible span { text-decoration: underline; text-underline-offset: 0.18em; }
-
-    .pager {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      margin-top: 1rem;
-      color: var(--muted);
-    }
-
-    .pager button {
-      font: inherit;
-      color: var(--ink);
-      background: transparent;
-      border: 1px solid var(--line);
-      padding: 0.2rem 0.75rem;
-      cursor: pointer;
-    }
-
-    .pager button:disabled {
-      color: #b7b1a6;
-      cursor: default;
-    }
-
-    main {
-      width: min(40rem, calc(100% - 2.5rem));
-      margin: 0 auto;
-      padding: 4.5rem 0 10vh;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Palatino, "Palatino Linotype", "Songti SC", "STSong", "SimSun", serif;
-      font-size: clamp(3.2rem, 8vw, 5.2rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 0.95;
-    }
-
-    .role {
-      margin: 1.15rem 0 0;
-      color: var(--muted);
-    }
-
-    .now {
-      max-width: 36em;
-      margin: 1.4rem 0 0;
-    }
-
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem 1.25rem;
-      margin: 1.5rem 0 0;
-    }
-
-    .contact a { color: var(--link); text-underline-offset: 0.18em; }
-    .contact a:hover { color: var(--ink); }
-
-    section { margin-top: 3.25rem; }
-
-    h2 {
-      margin: 0 0 0.85rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 650;
-      letter-spacing: 0.18em;
-    }
-
-    article { padding: 1rem 0 0.15rem; }
-    article + article { border-top: 1px solid var(--line); margin-top: 0.85rem; }
-
-    h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 650;
-      line-height: 1.45;
-    }
-
-    .meta {
-      margin: 0.15rem 0 0.45rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    ul { margin: 0.35rem 0 0; padding-left: 1.15rem; }
-    li { margin: 0.28rem 0; }
-    p { margin: 0.4rem 0; }
-
-    .group { margin-top: 1rem; }
-    .group strong { display: block; margin-bottom: 0.15rem; }
-
-    footer {
-      margin-top: 4rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    #a-plus { scroll-margin-top: 1rem; }
-
-    dialog:modal {
-      width: 100vw;
-      height: 100dvh;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: var(--paper);
-      color: var(--ink);
-      overflow: auto;
-    }
-
-    dialog::backdrop { background: var(--paper); }
-
-    .dialog-close {
-      position: fixed;
-      top: 1.15rem;
-      right: 1.35rem;
-      z-index: 1;
-      padding: 0.2rem 0;
-      border: 0;
-      background: transparent;
-      font: inherit;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .dialog-close:hover { color: var(--ink); }
-
-    #project-body {
-      width: min(36rem, calc(100% - 3rem));
-      margin: 0 auto;
-      padding: 4.5rem 0 14vh;
-    }
-
-    .project-photos {
-      display: grid;
-      gap: 0.75rem;
-      margin-bottom: 2.4rem;
-    }
-
-    .project-photos img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #fff;
-    }
-
-    #project-body article {
-      margin: 0;
-      padding: 0;
-      border: 0;
-    }
-
-    #project-body h3 {
-      font-family: Palatino, "Palatino Linotype", "Songti SC", "STSong", "SimSun", serif;
-      font-size: clamp(2.4rem, 6vw, 3.5rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    #project-body .meta { margin-top: 1rem; }
-
-    #project-body p { max-width: 34em; margin-top: 1.35rem; font-size: 1.05rem; }
-
-    #project-body ul { margin-top: 1.15rem; }
-
-    #project-body li { margin: 0.45rem 0; font-size: 1.02rem; }
-
-    @media (max-width: 640px) {
-      main { padding-top: 3rem; }
-      #project-body { padding-top: 4rem; }
-    }
-  </style>
+  <meta name="description" content="家具产品图和 A+ 商品场景图的 AI 电商视觉作品集。">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>AI 电商视觉作品集</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
 </head>
 <body>
-  <section class="gallery" aria-label="作品图片">
-    <div class="grid">
-      <!-- 每 4 张为一页。第 5 张起自动进入下一页。 -->
-      <button type="button" class="shot" data-project="a-plus">
-        <img src="assets/a-plus/mantel.jpg" alt="壁炉台上的圣诞老人摆件，画面带英文标题">
-        <span>亚马逊 A+ 合成图</span>
-      </button>
-      <button type="button" class="shot" data-project="a-plus">
-        <img src="assets/a-plus/tree.jpg" alt="圣诞树前木桌上的圣诞老人摆件">
-        <span>亚马逊 A+ 合成图</span>
-      </button>
-      <button type="button" class="shot" data-project="a-plus">
-        <img src="assets/a-plus/garden.jpg" alt="花园回廊前的圣诞老人摆件">
-        <span>亚马逊 A+ 合成图</span>
-      </button>
-      <button type="button" class="shot" data-project="a-plus">
-        <img src="assets/a-plus/dining.jpg" alt="餐厅长桌上的圣诞老人摆件">
-        <span>亚马逊 A+ 合成图</span>
-      </button>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>视觉作品集</a>
+      <nav aria-label="作品分类">
+        <a href="#furniture">家具产品图</a>
+        <a href="#a-plus">A+ 场景图</a>
+      </nav>
     </div>
-    <div class="pager">
-      <button type="button" id="gallery-prev">上一页</button>
-      <span id="gallery-status">1 / 1</span>
-      <button type="button" id="gallery-next">下一页</button>
-    </div>
-  </section>
+  </header>
+
   <main>
-    <header>
-      <h1>欧士博</h1>
-      <p class="role">图像算法工程师 · 6 年经验</p>
-      <p class="now">近 3 年做跨境电商 AI 图像生成，熟悉家具和亚马逊营销素材。能独立把生图平台从 0 搭到 1，也能把模型微调和后端服务一起落地。做过的素材可用率在 70%–100%，商品曝光提升 55% 以上。</p>
-      <p class="contact">
-        <a href="mailto:1005465816@qq.com">1005465816@qq.com</a>
-        <a href="tel:13077886884">13077886884</a>
-        <a href="https://github.com/OU1005465816">GitHub</a>
-      </p>
-    </header>
-
-    <section>
-      <h2>教育</h2>
-      <article>
-        <h3>哈尔滨华德学院 · 电子信息工程 · 本科</h3>
-        <p class="meta">2015.9 – 2019.7</p>
-        <p>三维 CAD 应用工程师证书。</p>
-      </article>
+    <section class="shell hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title"><span><span class="hero-ai" lang="en">AI</span> 电商视觉</span><span>作品集</span></h1>
+        <p>从白底产品图到家居与节日场景，展示同一件商品在不同构图下的表现。</p>
+        <a class="primary-link" href="#furniture">浏览作品</a>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/furniture/dresser-living.webp" srcset="assets/furniture/dresser-living-small.webp 720w, assets/furniture/dresser-living.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 48vw, 590px" width="1280" height="1280" alt="木色七斗柜摆放在有沙发和大窗的客厅里" fetchpriority="high">
+        <figcaption><span>七斗柜 · 客厅侧面</span><span>GPT-image2.5 生成</span></figcaption>
+      </figure>
     </section>
 
-    <section>
-      <h2>工作</h2>
-      <article>
-        <h3>图像算法工程师 · 傲基（深圳）跨境商务股份有限公司</h3>
-        <p class="meta">2025.12 – 2026.6</p>
-        <ul>
-          <li>负责 AI 家具系列化图像生成平台的算法和工程化，支撑跨境电商家具品类的营销图生产。</li>
-          <li>主导 Flux 系列模型 LoRA 微调、ControlNet 控图和多模型 fallback 调度。日均千级任务稳定调度，接口平均响应小于 3 秒。</li>
-        </ul>
-      </article>
-      <article>
-        <h3>图像算法工程师 · 深圳智汇创想网络科技有限公司</h3>
-        <p class="meta">2023.6 – 2025.12</p>
-        <ul>
-          <li>负责亚马逊 A+ 合成图、POST 图片和文案生成、Stable Diffusion 人工合成图，以及商品图字符检测和 OCR。</li>
-          <li>独立完成产品图前置处理、场景图生成，以及多尺寸图、细节图、尺寸图的自动化流水线。素材可用率 70%–100%，产品曝光度提升 55%–60%。</li>
-        </ul>
-      </article>
-      <article>
-        <h3>图像算法工程师 · 中软国际科技服务有限公司</h3>
-        <p class="meta">2021.4 – 2023.5</p>
-        <ul>
-          <li>参与华为 MindSpore 框架生态建设，负责算子验收、官方网络复现、性能基线测试和技术文档。</li>
-          <li>基于 YOLOv3 / YOLOv5 完成目标检测的数据集构建、训练和部署，用于图表组件识别和物种识别。</li>
-        </ul>
-      </article>
-      <article>
-        <h3>图像算法工程师 · 深圳市优讯信息科技有限公司</h3>
-        <p class="meta">2019.4 – 2021.4</p>
-        <ul>
-          <li>负责红外热成像相关 AI 项目，完成热力图数据处理、CNN / 3D-CNN 网络搭建和模型训练。</li>
-          <li>参与人脸机户外防高温干扰和人体姿态识别，模型准确率分别达到 94.56% 和 98.21%。</li>
-        </ul>
-      </article>
-    </section>
-
-    <section>
-      <h2>项目</h2>
-      <article>
-        <h3>AI 家具系列化图像生成平台</h3>
-        <p class="meta">2025.12 – 2026.6 · 傲基（深圳）跨境商务股份有限公司</p>
-        <p>面向家具电商和智能设计，从零搭建基于 FastAPI 的高并发生图服务，落地系列白底图、场景营销拼图、智能拆图和多轮编辑。</p>
-        <ul>
-          <li>用 FastAPI 做双链路异步调度，ThreadPoolExecutor 做品类和图片的二级并发；用 Redis 状态机和 TaskToken 管任务生命周期，支撑日均千级批量出图。</li>
-          <li>用 LangChain 把风格、材质、配色、品类收成结构化参数，把自然语言需求转成生图输入。</li>
-          <li>统一封装 Gemini、Qwen-Image、GPT-Image-2、Flux+LoRA，做模型路由和故障降级，覆盖文生图、图生图和 ControlNet。</li>
-          <li>用视觉模型和 Pillow 做场景图识别、裁剪补边和白底重绘，并支持多轮需求澄清。</li>
-          <li>用向量库做家具知识检索，保证系列图在风格、材质和光影上一致。</li>
-        </ul>
-        <p>系列单品图风格一致率大于 85%，场景图一次可用率大于 90%，拆图成功率大于 85%。接口平均响应小于 3 秒，端到端生图 30 秒到 2 分钟。</p>
-      </article>
-      <article id="a-plus">
-        <h3>亚马逊 A+ 合成图</h3>
-        <p class="meta">2025.6 – 2025.12 · 深圳智汇创想网络科技有限公司</p>
-        <p>为亚马逊 A+ 生产品牌图、主卖点图、使用场景图和功能说明图。</p>
-        <ul>
-          <li>基于 Flux 和自训练 LoRA，结合 Canny 控图，生成 7 种标准尺寸的产品场景图。</li>
-          <li>做白底图分割、放缩、位置调整和 mask，再用 Pillow 完成图标、标题、尺寸箭头和细节放大镜的自动排版。</li>
-          <li>调用文案模型生成主副标题和卖点，套进 A+ 模板。</li>
-        </ul>
-        <p>摆件类场景图可用率 70%，尺寸图 81%，细节图 65%。主副标题可用率 92.5%，文案可用率 100%，文本要点可用率 85%。</p>
-      </article>
-      <article>
-        <h3>亚马逊 POST 图片与文案</h3>
-        <p class="meta">2024.12 – 2025.6 · 深圳智汇创想网络科技有限公司</p>
-        <ul>
-          <li>部署 Qwen2-VL-7B，从产品信息生成场景词和 POST 文案，并做字符限制、侵权词替换和语种统一。</li>
-          <li>产品图分割后，用 Flux+LoRA 和 Canny 生成 POST 图片。</li>
-        </ul>
-        <p>场景词可用率 96% 以上，文案接近 100%，图片 85% 以上。文案和图片带来的曝光分别提升 60% 和 55% 以上。</p>
-      </article>
-      <article>
-        <h3>基于 Stable Diffusion 的人工合成图</h3>
-        <p class="meta">2023.6 – 2025.10 · 深圳智汇创想网络科技有限公司</p>
-        <p>自动合成产品场景图，避免图片重复被合并，提高自动刊登成功率。</p>
-        <ul>
-          <li>用 Flux 生成家具、城市、节日、户外等背景，供美工筛选。</li>
-          <li>用 BiRefNet 做产品分割，按大小、位置和旋转生成 mask。</li>
-          <li>用 SDXL 和 ControlNet（Canny）控布局，图生图得到最终场景图。</li>
-        </ul>
-        <p>衍生场景图保持在 10 万张以上，人工合成页的图片可用率大于 70%。</p>
-      </article>
-      <article>
-        <h3>商品图字符检测与侵权筛查</h3>
-        <p class="meta">2024.3 – 2024.6 · 深圳智汇创想网络科技有限公司</p>
-        <p>从 MongoDB 读取待检商品图，用 OCR 检出文字后做侵权筛查，再把结果写回。</p>
-        <ul>
-          <li>基于 PaddleOCR 做检测和识别，回写文字、框、置信度和风险标签。</li>
-          <li>做文本去重，并封装异步服务支撑批量处理。</li>
-        </ul>
-        <p>字符检测和识别准确率 85% 以上，日均处理 1000 张以上。</p>
-      </article>
-      <article>
-        <h3>基于 YOLOv5 的图表组件识别</h3>
-        <p class="meta">2022.7 – 2023.3 · 中软国际科技服务有限公司</p>
-        <p>为 TEST-AI D2C 平台提供图表组件的线上预测。在 ModelArts 上训练并部署 YOLOv5。</p>
-        <p>验证集 box loss 降到 0.005 以下，精度、召回率和准确率接近 1。整理新旧组件混合数据集 9364 张。</p>
-      </article>
-      <article>
-        <h3>基于 YOLOv3 的物种识别</h3>
-        <p class="meta">2022.1 – 2022.6 · 中软国际科技服务有限公司</p>
-        <p>在 MindSpore 上完成 YOLOv3 的训练和推理。用 Docker 搭建 MindSpore-GPU 环境，完成标注、训练和推理说明。</p>
-        <p>输出环境搭建文档，以及数据集转 COCO 格式的技术文档。</p>
-      </article>
-      <article>
-        <h3>MindSpore 委托开发</h3>
-        <p class="meta">2021.4 – 2022.1 · 中软国际科技服务有限公司</p>
-        <p>参与华为 MindSpore 生态建设：算子验收、官方网络复现、配置与 hub 权重适配、README 修正，以及和 PyTorch 的性能基线对比。</p>
-        <p>验收十余个动态 shape 算子和五个 AICPU 算子，完成 official 目录网络复现，适配近 200 个配置文件。</p>
-      </article>
-      <article>
-        <h3>人脸机户外防高温干扰</h3>
-        <p class="meta">2020.4 – 2021.4 · 深圳市优讯信息科技有限公司</p>
-        <p>用于商场、小区和工厂的户外测温。通过串口采集红外传感器的 1024 维温度，生成 32×32 热力图，搭建分割网络。</p>
-        <p>测试集准确率 94.56%，用于上班打卡场景。</p>
-      </article>
-      <article>
-        <h3>基于红外传感器的人体姿态识别</h3>
-        <p class="meta">2019.4 – 2020.3 · 深圳市优讯信息科技有限公司</p>
-        <p>在保护隐私的前提下识别人体姿态，用于智能家电控制。用摄像头和红外传感器同步采集，以人体关键点置信图为标签，搭建 3D-CNN。</p>
-        <p>测试集准确率 98.21%。</p>
-      </article>
-    </section>
-
-    <section>
-      <h2>技能</h2>
-      <div class="group">
-        <strong>AI 图像生成与合成、图生视频</strong>
-        <ul>
-          <li>熟悉 Stable Diffusion，能用 ComfyUI 搭生图工作流。</li>
-          <li>做过 Flux.1 / Flux.2 的 LoRA 微调和风格迁移，能独立完成数据、训练和推理部署。</li>
-          <li>用过 ControlNet（Canny）、BiRefNet、Pillow、OpenCV，做分割、融合、拆图、重绘和裁切。</li>
-          <li>用 ComfyUI 搭过 LTX-Video，把商品静图转成宣传短视频。</li>
-        </ul>
+    <section class="shell furniture section" id="furniture" aria-labelledby="furniture-title">
+      <div class="section-head">
+        <h2 id="furniture-title">家具产品图</h2>
+        <p class="model">GPT-image2.5 生成</p>
       </div>
-      <div class="group">
-        <strong>多模态与大模型应用</strong>
-        <ul>
-          <li>用过 GPT-5.5 Vision、Qwen 等视觉语言模型，做图像理解、意图识别和文案生成。</li>
-          <li>用 LangChain、LangGraph 做智能体，能编排 LLM、函数调用和自定义工具；做过 RAG 问答。</li>
-        </ul>
-      </div>
-      <div class="group">
-        <strong>深度学习与计算机视觉</strong>
-        <ul>
-          <li>用过 TensorFlow、PyTorch、MindSpore。</li>
-          <li>做过 YOLOv3 / YOLOv5 的数据构建、增强、训练和调优。</li>
-          <li>用 PaddleOCR 做过文字检测和识别。</li>
-        </ul>
-      </div>
-      <div class="group">
-        <strong>工程</strong>
-        <ul>
-          <li>Python，FastAPI 高并发服务，Redis 和线程池做异步任务。</li>
-          <li>Linux、Docker、Git，了解 MySQL。</li>
-        </ul>
+      <div class="project-grid">
+        <article>
+          <a class="project-link" href="case.html?project=dresser">
+            <div class="image-frame">
+              <img src="assets/furniture/dresser-living-small.webp" srcset="assets/furniture/dresser-living-small.webp 720w, assets/furniture/dresser-living.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 47vw, 582px" width="1280" height="1280" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="project-caption">
+              <div><h3>七斗柜</h3><p>白底图、客厅、卧室与过道</p></div>
+              <span class="project-action">查看案例</span>
+            </div>
+          </a>
+        </article>
+        <article>
+          <a class="project-link" href="case.html?project=nightstand">
+            <div class="image-frame">
+              <img src="assets/furniture/nightstand-close-small.webp" srcset="assets/furniture/nightstand-close-small.webp 720w, assets/furniture/nightstand-close.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 47vw, 582px" width="1280" height="1280" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="project-caption">
+              <div><h3>床头柜</h3><p>产品近景、卧室全景与客厅搭配</p></div>
+              <span class="project-action">查看案例</span>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
-    <footer>ou1005465816.github.io</footer>
+    <section class="seasonal section" id="a-plus" aria-labelledby="seasonal-title">
+      <div class="shell seasonal-inner">
+        <div class="seasonal-copy">
+          <h2 id="seasonal-title">A+ 场景图</h2>
+          <p class="model">ComfyUI FLUX.1 生成</p>
+          <h3>圣诞老人摆件</h3>
+          <p>同一件摆件在节日布景、室内暖光与庭院中的呈现。</p>
+        </div>
+        <div class="seasonal-grid" id="seasonal-grid">
+          <figure><a href="assets/a-plus/tree.jpg"><img src="assets/a-plus/tree.jpg" width="300" height="300" alt="圣诞老人摆件放在桌上，背景是亮灯的圣诞树" loading="lazy" decoding="async"></a><figcaption>圣诞树</figcaption></figure>
+          <figure><a href="assets/a-plus/mantel.jpg"><img src="assets/a-plus/mantel.jpg" width="300" height="300" alt="圣诞老人摆件搭配松枝和灯串，画面上方有英文文案" loading="lazy" decoding="async"></a><figcaption>壁炉与节日文案</figcaption></figure>
+          <figure><a href="assets/a-plus/dining.jpg"><img src="assets/a-plus/dining.jpg" width="300" height="300" alt="圣诞老人摆件置于暖色吊灯下的长桌前端" loading="lazy" decoding="async"></a><figcaption>室内暖光</figcaption></figure>
+          <figure><a href="assets/a-plus/garden.jpg"><img src="assets/a-plus/garden.jpg" width="300" height="300" alt="圣诞老人摆件位于户外桌上，背景是庭院和花径" loading="lazy" decoding="async"></a><figcaption>庭院</figcaption></figure>
+        </div>
+      </div>
+    </section>
   </main>
-  <dialog id="project-dialog">
-    <button type="button" class="dialog-close" id="project-close">返回</button>
-    <div id="project-body"></div>
+
+  <footer class="shell site-footer">
+    <span>AI 电商视觉作品集</span>
+    <a href="#top">返回顶部</a>
+  </footer>
+
+  <dialog class="lightbox seasonal-lightbox" id="seasonal-lightbox" aria-labelledby="seasonal-caption">
+    <div class="lightbox-top">
+      <h2 id="seasonal-caption"></h2>
+      <form method="dialog"><button type="submit" autofocus>返回</button></form>
+    </div>
+    <img id="seasonal-image" width="300" height="300" alt="">
+    <p>ComfyUI FLUX.1 生成</p>
   </dialog>
-  <script>
-    (function () {
-      var shots = Array.prototype.slice.call(document.querySelectorAll(".gallery .shot"));
-      var size = 4;
-      var page = 0;
-      var pages = Math.max(1, Math.ceil(shots.length / size));
-      var status = document.getElementById("gallery-status");
-      var prev = document.getElementById("gallery-prev");
-      var next = document.getElementById("gallery-next");
-
-      function show() {
-        shots.forEach(function (shot, index) {
-          shot.hidden = index < page * size || index >= (page + 1) * size;
-        });
-        status.textContent = (page + 1) + " / " + pages;
-        prev.disabled = page === 0;
-        next.disabled = page >= pages - 1;
-      }
-
-      prev.addEventListener("click", function () {
-        if (page > 0) {
-          page -= 1;
-          show();
-        }
-      });
-      next.addEventListener("click", function () {
-        if (page < pages - 1) {
-          page += 1;
-          show();
-        }
-      });
-      show();
-
-      var dialog = document.getElementById("project-dialog");
-      var projectBody = document.getElementById("project-body");
-      document.querySelector(".gallery").addEventListener("click", function (event) {
-        var shot = event.target.closest(".shot");
-        if (!shot) return;
-        var projectId = shot.getAttribute("data-project");
-        var source = document.getElementById(projectId);
-        if (!source) return;
-        var copy = source.cloneNode(true);
-        copy.removeAttribute("id");
-        var photos = document.createElement("div");
-        photos.className = "project-photos";
-        var clicked = shot.querySelector("img");
-        if (clicked) photos.appendChild(clicked.cloneNode(true));
-        projectBody.replaceChildren(photos, copy);
-        dialog.showModal();
-        dialog.scrollTop = 0;
-      });
-      document.getElementById("project-close").addEventListener("click", function () {
-        dialog.close();
-      });
-    })();
-  </script>
 </body>
 </html>
