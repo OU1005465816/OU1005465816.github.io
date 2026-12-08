@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f1">
   <title>家具产品图 · AI 电商视觉作品集</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="gallery.js?v=furniture-folders" defer></script>
+  <link rel="stylesheet" href="style.css?v=product-names">
+  <script src="gallery.js?v=product-names" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,22 +23,29 @@
     <a class="back-link" href="index.html#furniture">返回家具产品图</a>
     <div class="case-header">
       <h1 id="case-title">家具产品图</h1>
-      <div class="case-meta">
-        <p class="model" id="case-model" hidden></p>
-        <p class="model" id="case-channel" hidden></p>
-      </div>
     </div>
     <p id="case-intro" class="case-intro"></p>
+    <section class="case-product" id="case-product" aria-labelledby="case-product-name" hidden>
+      <div class="case-filter" id="product-filter" hidden>
+        <p>产品</p>
+        <nav class="case-choices" id="product-choices" aria-label="产品"></nav>
+      </div>
+      <h2 id="case-product-name"></h2>
+      <div class="case-meta">
+        <p class="model" id="case-model"></p>
+        <p class="model" id="case-channel" hidden></p>
+      </div>
+    </section>
     <div class="case-options" id="case-options" hidden>
-      <div class="case-filter">
+      <div class="case-filter" id="channel-filter" hidden>
         <p>销售渠道</p>
         <nav class="case-choices" id="channel-choices" aria-label="销售渠道"></nav>
       </div>
-      <div class="case-filter">
+      <div class="case-filter" id="finish-filter" hidden>
         <p>颜色</p>
         <nav class="case-choices" id="finish-choices" aria-label="颜色"></nav>
       </div>
-      <p class="case-sku" id="case-sku"></p>
+      <p class="case-sku" id="case-sku" hidden></p>
     </div>
     <noscript><p>请启用 JavaScript 查看此案例的图片。</p></noscript>
     <div class="case-grid" id="case-grid"></div>

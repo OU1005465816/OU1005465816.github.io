@@ -1,15 +1,15 @@
-const channelLabels = { walmart: 'Walmart', wayfair: 'Wayfair' };
-const nightstandFinishes = {
-  light: { label: '浅色', sku: 'ND136A2XWTY2051' },
-  wood: { label: '木色', sku: 'ND136A2XBNY2052' },
-};
+const channelLabels = { walmart: 'Walmart', wayfair: 'Wayfair', 'multi-platform': '多平台通用' };
+const landscape = { width: 1600, height: 844 };
 
 const projects = {
   dresser: {
     title: '七斗柜',
+    productName: '清新横排七斗柜（迭代版）',
     model: 'GPT-image2.5',
     intro: '先比较单装与双装的白底图，再看客厅、过道和卧室里的摆放效果。',
     channel: 'walmart',
+    color: '灰洗樱桃色',
+    sku: 'DR139A1O07Y2417',
     otherProject: 'nightstand',
     images: [
       { file: 'dresser-product', label: '白底图 · 单装侧面', alt: '一件七斗柜的白底侧面图，柜面摆有台灯和装饰物' },
@@ -22,9 +22,14 @@ const projects = {
   },
   nightstand: {
     title: '床头柜',
+    productName: 'Helio三抽床头柜',
     model: 'GPT-image2.5',
     intro: '按销售渠道和颜色查看床头柜的产品图、家居场景与卖点横图。',
     otherProject: 'dresser',
+    finishes: {
+      light: { label: '白橡木色', sku: 'ND136A2XWTY2051' },
+      wood: { label: '棕橡木色', sku: 'ND136A2XBNY2052' },
+    },
     groups: {
       walmart: {
         light: [
@@ -79,14 +84,126 @@ const projects = {
   'six-drawer-dresser': {
     title: '六斗柜',
     model: 'GPT-image2.0',
-    intro: '卧室单装展示柜体和抽屉分布，客厅双装展示并排摆放。',
+    intro: '查看两款六斗柜在卧室、客厅和婴儿房中的搭配。',
     channel: 'walmart',
     sku: 'DR137A1B04Y2365',
     otherProject: 'nightstand',
+    products: [
+      { name: 'Boho 藤编六斗柜', channel: 'walmart' },
+      { name: 'Helio横排六斗柜', channel: 'wayfair' },
+    ],
+    finishes: {
+      'brown-oak': { label: '棕橡木色', sku: 'DR116A1XBNY1355' },
+      'dark-oak': { label: '深灰橡木色', sku: 'DR116A1XDKY1356' },
+    },
     images: [
       { file: 'walmart-six-drawer-bedroom', label: '卧室 · 单装', alt: '木色藤编六斗柜单独摆放在卧室挂画下' },
       { file: 'walmart-six-drawer-living', label: '客厅 · 双装', alt: '两件木色六斗柜并排放在客厅电视下方' },
       { file: 'walmart-six-drawer-product-banner', label: '卖点横图 · 藤编六斗柜', alt: '展示六斗柜的藤编面板、柜体外观与英文卖点的横版图', width: 2928, height: 1471, layout: 'wide' },
+    ],
+    groups: {
+      wayfair: {
+        'brown-oak': [
+          { file: 'living-room', label: '客厅 · 侧面', alt: '棕橡木六斗柜靠墙摆放，左侧是浅色沙发', ...landscape },
+          { file: 'nursery', label: '婴儿房 · 正面', alt: '棕橡木六斗柜放在婴儿床旁', ...landscape },
+        ],
+        'dark-oak': [
+          { file: 'product', label: '白底图 · 侧面', alt: '白底上的深灰橡木六斗柜，六个抽屉排成两列', layout: 'product' },
+          { file: 'living-room', label: '客厅 · 侧面', alt: '深灰橡木六斗柜与浅色沙发搭配', ...landscape },
+          { file: 'nursery', label: '婴儿房 · 正面', alt: '深灰橡木六斗柜放在婴儿床旁', ...landscape },
+        ],
+      },
+    },
+  },
+  bed: {
+    title: '藤编实木床',
+    productName: '藤网实木床',
+    model: 'GPT-image2.0',
+    intro: '查看原橡木色床架的白底图，以及卧室正面与侧面的搭配。',
+    channel: 'walmart',
+    color: '原橡木色',
+    sku: 'BF111A1NWGY1772',
+    otherProject: 'nightstand',
+    images: [
+      { file: 'product', label: '白底图 · 侧面', alt: '原橡木色实木床的白底侧面图，床头与床尾都有藤编面板', layout: 'product' },
+      { file: 'bedroom-front', label: '卧室 · 正面', alt: '藤编实木床居中布置，床两侧各有一只床头柜', ...landscape },
+      { file: 'bedroom-side', label: '卧室 · 侧面', alt: '从窗边斜看藤编实木床的床架和床尾', ...landscape },
+    ],
+  },
+  'shoe-cabinet': {
+    title: '鞋柜',
+    productName: '藤网双门鞋柜',
+    model: 'GPT-image2.0',
+    intro: '查看三种橡木色在玄关、楼梯旁和客厅的摆放效果。',
+    otherProject: 'bookcase',
+    finishes: {
+      'black-oak': { label: '黑橡木色', sku: 'SC001A1XBKY0717' },
+      'light-oak': { label: '浅橡木色', sku: 'SC001A1XLTY1127' },
+      'natural-oak': { label: '原橡木色', sku: 'SCEWA10001OA' },
+    },
+    groups: {
+      'multi-platform': {
+        'black-oak': [
+          { file: 'product', label: '白底图 · 侧面', alt: '黑橡木色鞋柜的白底图，两个门板嵌有浅色藤编', layout: 'product' },
+          { file: 'entryway-stairs', label: '玄关 · 楼梯旁', alt: '黑橡木色鞋柜放在楼梯旁的过道里', ...landscape },
+          { file: 'living-room', label: '客厅 · 壁炉旁', alt: '黑橡木色鞋柜靠近客厅壁炉摆放', ...landscape },
+        ],
+        'light-oak': [
+          { file: 'product', label: '白底图 · 侧面', alt: '浅橡木色双门藤编鞋柜的白底图', layout: 'product' },
+          { file: 'entryway-front', label: '玄关 · 正面', alt: '浅橡木色鞋柜放在入户门旁，展示柜门正面', ...landscape },
+          { file: 'entryway-side', label: '玄关 · 侧面', alt: '浅橡木色鞋柜在玄关暖光下的侧面图', ...landscape },
+          { file: 'handle-detail', label: '细节 · 拉手与藤编', alt: '浅橡木柜门的金属拉手与藤编纹理特写', ...landscape, layout: 'centered' },
+        ],
+        'natural-oak': [
+          { file: 'product', label: '白底图 · 侧面', alt: '原橡木色双门藤编鞋柜，侧板为直线造型', layout: 'product' },
+          { file: 'stairs-pair', label: '楼梯旁 · 双柜', alt: '两件原橡木色鞋柜并排摆在楼梯旁', ...landscape },
+          { file: 'entryway-side', label: '玄关 · 单柜侧面', alt: '单件原橡木色鞋柜摆在入户门侧', ...landscape },
+        ],
+      },
+    },
+  },
+  bookcase: {
+    title: '弧形书柜',
+    productName: 'Helio弧形顶双门书柜',
+    model: 'GPT-image2.0',
+    intro: '用单柜和双柜场景展示棕橡木色书柜的拱顶、开放层板与下方柜门。',
+    channel: 'wayfair',
+    color: '棕橡木色',
+    sku: 'BK129A1XBNY1951',
+    otherProject: 'sideboard',
+    images: [
+      { file: 'product', label: '白底图 · 单柜', alt: '棕橡木色弧形书柜的白底图，上方是开放层板，下方是双门柜', layout: 'product' },
+      { file: 'kitchen', label: '餐厨 · 单柜正面', alt: '弧形书柜独立摆放在明亮的餐厨过道中', ...landscape },
+      { file: 'living-room-pair', label: '客厅 · 双柜', alt: '两只弧形书柜对称摆在壁炉两侧', ...landscape },
+    ],
+  },
+  'tv-stand': {
+    title: '电视柜',
+    productName: 'Helio两门电视柜',
+    model: 'GPT-image2.0',
+    intro: '棕橡木色（TV114A1XBNY1347）与白橡木色（TV114A1XWTY1346）的客厅正面图并排对照。',
+    channel: 'wayfair',
+    otherProject: 'sideboard',
+    images: [
+      { file: 'white-oak-product', label: '白底图 · 白橡木色', alt: '白橡木电视柜上摆着电视，两侧是柜门，中间是开放格', layout: 'product' },
+      { file: 'brown-oak-living-room', label: '客厅正面 · 棕橡木色', alt: '棕橡木色电视柜在客厅的正面图', ...landscape },
+      { file: 'white-oak-living-room', label: '客厅正面 · 白橡木色', alt: '白橡木色电视柜在客厅的正面图', ...landscape },
+    ],
+  },
+  sideboard: {
+    title: '边柜',
+    productName: 'Helio双门边柜',
+    model: 'GPT-image2.0',
+    intro: '棕橡木色双门边柜在客厅、卧室和餐厅中的单柜或双柜搭配。',
+    channel: 'wayfair',
+    color: '棕橡木色',
+    sku: 'SC114A1XBNY1252',
+    otherProject: 'shoe-cabinet',
+    images: [
+      { file: 'product', label: '白底图 · 侧面', alt: '棕橡木色双门边柜的白底侧面图', layout: 'product' },
+      { file: 'living-room-pair', label: '客厅 · 双柜', alt: '两件棕橡木色双门边柜并排放在沙发旁', ...landscape },
+      { file: 'bedroom', label: '卧室 · 单柜正面', alt: '单件双门边柜摆在卧室床边', ...landscape },
+      { file: 'dining-room', label: '餐厅 · 单柜侧面', alt: '双门边柜摆在餐桌旁的墙边', ...landscape, layout: 'wide' },
     ],
   },
 };
@@ -120,52 +237,86 @@ if (seasonalGrid) {
   });
 }
 
-function renderCaseOptions(projectId, groups, channel, finish) {
-  const optionUrl = (nextChannel, nextFinish) => 'case.html?' + new URLSearchParams({
-    project: projectId,
-    channel: nextChannel,
-    finish: nextFinish,
-  });
+function renderCaseDetails(projectId, project, { channels, channel, finish, sku }) {
+  const selectedProduct = project.products?.find((product) => (
+    product.channel === channel && (!product.finishes || product.finishes.includes(finish))
+  ));
+  const availableFinishes = selectedProduct?.finishes ?? Object.keys(project.groups?.[channel] ?? {});
+  const showChannels = !project.products && channels.length > 1;
+  const showFinishes = availableFinishes.length > 1;
+  const showOptions = showChannels || showFinishes;
 
-  const channelChoices = document.getElementById('channel-choices');
-  Object.keys(groups).forEach((key) => {
+  function addChoice(container, label, nextChannel, nextFinish, isCurrent) {
+    const params = new URLSearchParams({ project: projectId, channel: nextChannel });
+    if (nextFinish && Object.hasOwn(project.groups?.[nextChannel] ?? {}, nextFinish)) {
+      params.set('finish', nextFinish);
+    }
     const link = document.createElement('a');
-    link.href = optionUrl(key, finish);
-    link.textContent = channelLabels[key];
-    if (key === channel) link.setAttribute('aria-current', 'true');
-    channelChoices.append(link);
-  });
+    link.href = `case.html?${params}`;
+    link.textContent = label;
+    if (isCurrent) link.setAttribute('aria-current', 'true');
+    container.append(link);
+  }
 
-  const finishChoices = document.getElementById('finish-choices');
-  Object.keys(groups[channel]).forEach((key) => {
-    const link = document.createElement('a');
-    link.href = optionUrl(channel, key);
-    link.textContent = nightstandFinishes[key].label;
-    if (key === finish) link.setAttribute('aria-current', 'true');
-    finishChoices.append(link);
-  });
+  if (project.products) {
+    const productChoices = document.getElementById('product-choices');
+    for (const product of project.products) {
+      const isCurrent = product === selectedProduct;
+      addChoice(productChoices, product.name, product.channel, isCurrent ? finish : product.finishes?.[0], isCurrent);
+    }
+    document.getElementById('product-filter').hidden = false;
+  }
 
-  document.getElementById('case-sku').textContent = `款号 ${nightstandFinishes[finish].sku}`;
-  document.getElementById('case-options').hidden = false;
+  document.getElementById('case-product-name').textContent = selectedProduct?.name ?? project.productName;
+  document.getElementById('case-model').textContent = `${project.model} 生成`;
+  const meta = [
+    showChannels ? null : channelLabels[channel],
+    showFinishes ? null : project.finishes?.[finish]?.label ?? project.color,
+    sku && !showOptions ? `款号 ${sku}` : null,
+  ].filter(Boolean);
+  const channelInfo = document.getElementById('case-channel');
+  channelInfo.textContent = meta.join(' · ');
+  channelInfo.hidden = meta.length === 0;
+  document.getElementById('case-product').hidden = false;
+
+  if (showChannels) {
+    const channelChoices = document.getElementById('channel-choices');
+    for (const key of channels) {
+      addChoice(channelChoices, channelLabels[key], key, finish, key === channel);
+    }
+    document.getElementById('channel-filter').hidden = false;
+  }
+
+  if (showFinishes) {
+    const finishChoices = document.getElementById('finish-choices');
+    for (const key of availableFinishes) {
+      addChoice(finishChoices, project.finishes[key].label, channel, key, key === finish);
+    }
+    document.getElementById('finish-filter').hidden = false;
+  }
+
+  if (sku && showOptions) {
+    const skuLabel = document.getElementById('case-sku');
+    skuLabel.textContent = `款号 ${sku}`;
+    skuLabel.hidden = false;
+  }
+
+  document.getElementById('case-options').hidden = !showOptions;
 }
 
 function renderProject(projectId, params) {
-  const { title, model, intro: description, otherProject, groups, sku } = projects[projectId];
-  let { channel, images } = projects[projectId];
-  let finish;
+  const project = projects[projectId];
+  const { title, intro: description, otherProject, groups, finishes } = project;
+  const channels = [project.channel, ...Object.keys(groups ?? {})].filter(Boolean);
+  const requestedChannel = params.get('channel');
+  const channel = channels.includes(requestedChannel) ? requestedChannel : channels[0];
+  const variants = groups?.[channel];
+  const requestedFinish = params.get('finish');
+  const finish = variants && (Object.hasOwn(variants, requestedFinish) ? requestedFinish : Object.keys(variants)[0]);
+  const images = finish ? variants[finish] : project.images;
+  const sku = finish ? finishes[finish].sku : project.sku;
 
-  if (groups) {
-    const requestedChannel = params.get('channel');
-    const requestedFinish = params.get('finish');
-    channel = Object.hasOwn(groups, requestedChannel) ? requestedChannel : 'walmart';
-    finish = Object.hasOwn(groups[channel], requestedFinish) ? requestedFinish : 'light';
-    images = groups[channel][finish];
-    renderCaseOptions(projectId, groups, channel, finish);
-  } else {
-    const channelInfo = document.getElementById('case-channel');
-    channelInfo.textContent = sku ? `${channelLabels[channel]} · ${sku}` : channelLabels[channel];
-    channelInfo.hidden = false;
-  }
+  renderCaseDetails(projectId, project, { channels, channel, finish, sku });
 
   const galleryDirectory = ['assets/furniture', projectId, channel, finish].filter(Boolean).join('/');
   const grid = document.getElementById('case-grid');
@@ -179,9 +330,6 @@ function renderProject(projectId, params) {
 
   document.title = `${title} · AI 电商视觉作品集`;
   document.getElementById('case-title').textContent = title;
-  const modelLabel = document.getElementById('case-model');
-  modelLabel.textContent = `${model} 生成`;
-  modelLabel.hidden = false;
   caseIntro.textContent = description;
 
   const otherLink = document.getElementById('other-project');
