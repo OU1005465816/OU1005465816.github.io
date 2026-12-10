@@ -99,7 +99,8 @@ button { font: inherit; }
 .case-item a { display: block; position: relative; background: var(--section-paper); }
 .case-item a:hover .enlarge { background: #272c21; }
 .case-item img { width: 100%; }
-.case-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 7px; color: var(--muted); font-size: .9375rem; }
+.case-item figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 7px; color: var(--muted); font-size: .9375rem; }
+.case-image-source { font-size: .8125rem; }
 .enlarge { display: grid; place-items: center; position: absolute; right: 11px; bottom: 11px; width: 40px; height: 40px; background: #353b30eb; color: white; font-size: 1.4rem; line-height: 1; }
 .next-project { display: flex; justify-content: space-between; align-items: center; gap: 15px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; }
 .next-project > a:first-child { text-decoration: underline; text-underline-offset: 4px; }
